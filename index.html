@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU AI Act für Betreiber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal and quiet, like a law firm's client circular
+   IDEA a Mandanteninformation: an engraved briefing printed on cream stock
+   PICTURE the regulatory timeline 2025 to 2028, today marked, the year to Annex III held in gold
+   COLOUR Applied Intelligence palette: ink, cream, gold, muted, soft red
+   TYPE Cormorant Garamond display, Source Serif 4 text, Inter for labels
+   LAYOUT ink hero with double gold frame and timeline beneath; cream sections; two price panels; one-column form */
+:root{color-scheme:light;--ink:#0F0F0F;--cream:#F5F1EA;--gold:#E8C25C;--muted:#A89868;--red:#C97A6B;--paper:#FBF8F2;--line:#DDD3C2;--soft:#4a463f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lbl{font:500 13px/1.3 Inter,system-ui,sans-serif;color:var(--muted);letter-spacing:.01em}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,76px)}
+h2{font-size:clamp(32px,3.6vw,46px);margin-bottom:18px}
+h3{font-size:25px;line-height:1.15}
+p{margin:0 0 14px}
+
+.hero{background:var(--ink);color:var(--cream)}
+.frame{border:4px double var(--gold);padding:clamp(28px,5vw,64px)}
+.hero .sub{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,2.6vw,32px);color:var(--gold);margin:14px 0 26px;line-height:1.15}
+.hero .lede{max-width:62ch;color:#e6e0d4;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3a372f;margin-top:34px}
+.facts div{padding:18px 18px 4px 0}
+.facts b{display:block;font:600 clamp(22px,2.2vw,28px)/1.1 "Cormorant Garamond",Georgia,serif;color:var(--cream);white-space:nowrap;margin-top:6px}
+.cta{display:inline-block;margin-top:30px;background:var(--gold);color:var(--ink);font:600 16px/1 Inter,system-ui,sans-serif;padding:16px 26px;text-decoration:none;border:1px solid var(--gold)}
+.cta:hover{background:transparent;color:var(--gold)}
+.cta:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+.tl{margin-top:44px}
+.tl .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.tl .cap p{margin:0;color:#e6e0d4;font-size:16px}
+.track{position:relative;height:190px;margin-top:10px}
+.axis{position:absolute;left:0;right:0;top:96px;height:1px;background:var(--muted)}
+.window{position:absolute;top:84px;height:25px;background:color-mix(in srgb,var(--gold) 26%,transparent);border-left:1px solid var(--gold);border-right:1px solid var(--gold)}
+.ev{position:absolute;top:0;width:150px;transform:translateX(-50%);text-align:center;font:500 13px/1.35 Inter,system-ui,sans-serif;color:#d9d2c3}
+.ev.lo{top:112px}
+.ev i{position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;background:var(--cream);border-radius:50%;top:92px}
+.ev.lo i{top:-20px}
+.ev b{display:block;color:var(--cream);font-weight:600;white-space:nowrap}
+.ev.key b{color:var(--gold)}
+.ev.key i{background:var(--gold)}
+.now{position:absolute;top:60px;height:76px;width:2px;background:var(--red)}
+.ev.al{transform:translateX(-4px);text-align:left}.ev.al i{left:4px}
+.ev.ar{transform:translateX(calc(-100% + 4px));text-align:right}.ev.ar i{left:calc(100% - 4px)}
+.now span{position:absolute;top:0;left:6px;font:600 13px Inter,system-ui,sans-serif;color:var(--red);white-space:nowrap}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px);align-items:start}
+.qs{list-style:none;margin:0;padding:0;counter-reset:q}
+.qs li{border-top:1px solid var(--line);padding:18px 0 18px 52px;position:relative;font-size:19px}
+.qs li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:10px;font:600 34px/1 "Cormorant Garamond",serif;color:var(--muted)}
+
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:10px}
+.mod{border-top:1px solid var(--line);padding:22px 0 18px}
+.mod .lbl{display:block;margin-bottom:6px}
+.mod p{margin:8px 0 0;color:var(--soft);font-size:16px}
+
+.paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:8px}
+.price{background:#fff;border:1px solid var(--line);padding:30px}
+.price.main{border:4px double var(--gold)}
+.price .amt{font:600 clamp(44px,5vw,58px)/1 "Cormorant Garamond",serif;margin:10px 0 6px;white-space:nowrap}
+.price ul{margin:16px 0 0;padding-left:20px;color:var(--soft);font-size:16px}
+.price li{margin-bottom:6px}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.terms h3{font-size:22px;margin-bottom:8px}
+.terms p{font-size:16px;color:var(--soft)}
+
+form{display:grid;gap:16px;max-width:560px}
+label{display:block;font:500 14px/1.3 Inter,system-ui,sans-serif;margin-bottom:6px}
+input,select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px 14px;border:1px solid #bfb39d;background:#fff;color:var(--ink);border-radius:0;min-height:46px}
+.row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+button{font:600 16px/1 Inter,system-ui,sans-serif;padding:16px 24px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);cursor:pointer;min-height:48px;justify-self:start}
+button.ghost{background:transparent;color:var(--ink)}
+#out{display:none;border:1px solid var(--line);background:#fff;padding:22px;margin-top:8px}
+#out pre{white-space:pre-wrap;font:15px/1.55 Inter,system-ui,sans-serif;margin:12px 0 16px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.addr{font:600 17px Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.note{font-size:15px;color:var(--soft)}
+
+footer{background:var(--ink);color:#cfc8b8;font:14px/1.5 Inter,system-ui,sans-serif}
+footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.mark{display:flex;gap:5px;align-items:flex-end}
+.mark span{width:7px;height:26px}
+
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.terms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mods,.prices{grid-template-columns:minmax(0,1fr)}
+ .track{height:auto;margin-left:6px}
+ .axis{left:4px;right:auto;top:0;bottom:0;width:1px;height:auto}
+ .window,.now{display:none}
+ .ev,.ev.lo{position:relative;top:auto;left:auto!important;transform:none;width:auto;text-align:left;padding:0 0 16px 26px}
+ .ev i,.ev.lo i{left:0;top:5px;margin-left:0}
+ .ev.al,.ev.ar{transform:none;text-align:left}
+ .ev.al i,.ev.ar i{left:0}
+}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="wrap frame">
+  <span class="lbl">Videokurs auf Deutsch für Unternehmen, die KI-Systeme einsetzen</span>
+  <h1 style="margin-top:16px">EU AI Act für Betreiber</h1>
+  <p class="sub">Was Ihr Unternehmen jetzt nachweisen muss</p>
+  <p class="lede">Sechs Module, die Verantwortliche aus Compliance, Recht, IT und Geschäftsführung im eigenen Tempo durcharbeiten und deren Abschluss Ihr Unternehmen als Maßnahme zur KI-Kompetenz nach Art. 4 der KI-Verordnung dokumentieren kann.</p>
+  <div class="facts">
+   <div><span class="lbl">Start</span><b>15. Januar 2027</b></div>
+   <div><span class="lbl">Umfang</span><b>6 × 20 Minuten</b></div>
+   <div><span class="lbl">Einzelplatz</span><b>390 €</b></div>
+   <div><span class="lbl">Anmeldung bis</span><b>15. Dezember</b></div>
+  </div>
+  <a class="cta" href="#anmeldung">Platz anfragen</a>
+
+  <div class="tl">
+   <div class="cap">
+    <h3 style="color:var(--cream)">Bis zu den Hochrisiko-Pflichten bleibt ein Jahr</h3>
+    <p>Fristen nach der KI-Verordnung in der Fassung des Digital Omnibus</p>
+   </div>
+   <div class="track" id="track"><div class="axis"></div></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Seit dem Omnibus zählt der Nachweis</h2>
+   <p>Seit der Digital Omnibus am 27. Juli 2026 in Kraft getreten ist, verlangt Art. 4 von Betreibern kein bestimmtes Kompetenzniveau mehr, wohl aber Maßnahmen, die die KI-Kompetenz ihrer Mitarbeitenden fördern. Viele lesen darin eine Entwarnung, obwohl die Pflicht geblieben ist und sich nur verändert hat, was ein Unternehmen vorlegen muss.</p>
+   <p>Eine Maßnahme zählt erst, wenn sie dokumentiert ist, weil eine Aufsichtsbehörde nach Belegen fragt und nicht nach Absichten.</p>
+  </div>
+  <div>
+   <span class="lbl">Nach dem Kurs kann Ihr Unternehmen drei Fragen beantworten</span>
+   <ol class="qs" style="margin-top:12px">
+    <li>Welche Rolle haben wir für jedes eingesetzte System, die des Betreibers oder die des Anbieters?</li>
+    <li>Welche Maßnahmen zur KI-Kompetenz haben wir ergriffen, und wo sind sie belegt?</li>
+    <li>Wer kann ein System stoppen, und wie schnell?</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Die sechs Module</h2>
+  <div class="mods" id="mods"></div>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap">
+  <h2>Teilnahme</h2>
+  <div class="prices">
+   <div class="price main">
+    <span class="lbl">Einzelplatz</span>
+    <div class="amt">390 €</div>
+    <ul>
+     <li>Zugang zu allen sechs Modulen ab 15. Januar 2027</li>
+     <li>Schriftliche Teilnahmebestätigung als Nachweis nach Art. 4</li>
+     <li>Rechnung an Ihr Unternehmen</li>
+    </ul>
+   </div>
+   <div class="price">
+    <span class="lbl">Teamlizenz für bis zu fünf Personen</span>
+    <div class="amt">1.490 €</div>
+    <ul>
+     <li>Zugang für bis zu fünf namentlich benannte Personen</li>
+     <li>Eine Bestätigung je Person, gesammelt für Ihre Unterlagen</li>
+     <li>Eine Rechnung für das gesamte Team</li>
+    </ul>
+   </div>
+  </div>
+  <p class="note" style="margin-top:14px">Preise zuzüglich gesetzlicher Umsatzsteuer, sofern sie anfällt.</p>
+  <div class="terms">
+   <div><h3>Für wen</h3><p>Für Unternehmen, die KI-Systeme einsetzen, aber nicht selbst entwickeln, und für die Personen, die dort die Verantwortung für diesen Einsatz tragen.</p></div>
+   <div><h3>Rücktritt</h3><p>Sie können Ihre Anmeldung innerhalb von 14 Tagen nach Rechnungsstellung ohne Angabe von Gründen zurückziehen, solange Sie noch keinen Zugang zu den Modulen erhalten haben. Startet der Kurs nicht wie angekündigt, erhalten Sie den vollen Betrag zurück.</p></div>
+   <div><h3>Für Kanzleien</h3><p>Kanzleien, die den Kurs ihren Mandanten empfehlen möchten, schreiben mir direkt, damit wir die Konditionen für Mandanten abstimmen können.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="anmeldung">
+ <div class="wrap two">
+  <div>
+   <h2>Platz anfragen</h2>
+   <p>Nach Ihrer E-Mail erhalten Sie eine Rechnung, und mit dem Zahlungseingang ist Ihr Platz reserviert.</p>
+   <p class="lbl" style="margin-top:22px">Anmeldung per E-Mail an</p>
+   <p class="addr">ioana.valea@proton.me</p>
+   <p class="note">Das Formular stellt Ihre Angaben zu einer E-Mail zusammen, die Sie kopieren oder direkt öffnen können. Erst mit dem Versand ist die Anfrage gestellt.</p>
+  </div>
+  <div>
+   <form id="f" novalidate>
+    <div><label for="name">Name</label><input id="name" autocomplete="name" required></div>
+    <div><label for="firma">Unternehmen</label><input id="firma" autocomplete="organization" required></div>
+    <div class="row">
+     <div><label for="art">Teilnahme</label><select id="art"><option>Einzelplatz, 390 €</option><option>Teamlizenz, 1.490 €</option></select></div>
+     <div><label for="anz">Personen</label><input id="anz" type="number" min="1" max="5" value="1" inputmode="numeric"></div>
+    </div>
+    <div><label for="rech">Rechnungsadresse</label><input id="rech" autocomplete="street-address"></div>
+    <button type="submit">E-Mail zusammenstellen</button>
+   </form>
+   <div id="out" aria-live="polite">
+    <span class="lbl">An ioana.valea@proton.me</span>
+    <pre id="txt"></pre>
+    <div class="acts">
+     <button type="button" id="copy">Text kopieren</button>
+     <a class="cta" id="mail" style="margin-top:0;padding:16px 22px" href="#">Im Mailprogramm öffnen</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band paper">
+ <div class="wrap two">
+  <div><h2>Zur Autorin</h2></div>
+  <div>
+   <p>Dr. Ioana Valea prüft für Unternehmen, ob die Entscheidung, ein KI-System einzusetzen, vor seiner Ausführung noch trägt: wer sie getroffen hat, worauf sie beruhte und wer das System heute stoppen kann. Sie arbeitet auf Deutsch, Rumänisch und Englisch.</p>
+   <p class="note">Der Kurs ersetzt keine Rechtsberatung im Einzelfall.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:36px">
+ <div class="wrap">
+  <div>Applied Intelligence · Dr. Ioana Valea<br>ioana.valea@proton.me</div>
+  <div class="mark" aria-hidden="true"><span style="background:var(--cream)"></span><span style="background:var(--gold)"></span><span style="background:var(--muted)"></span><span style="background:var(--red)"></span></div>
+ </div>
+</footer>
+
+<script>
+{
+const ev=[
+ {d:"2025-02-02",t:"2. Feb 2025",x:"Art. 4 KI-Kompetenz gilt",lo:0},
+ {d:"2026-07-27",t:"27. Jul 2026",x:"Digital Omnibus in Kraft",lo:1},
+ {d:"2026-12-02",t:"2. Dez 2026",x:"Art. 50(2) für Bestandssysteme",lo:0},
+ {d:"2027-12-02",t:"2. Dez 2027",x:"Hochrisiko nach Anhang III",lo:1,key:1},
+ {d:"2028-08-02",t:"2. Aug 2028",x:"Hochrisiko nach Anhang I",lo:0}
+];
+const t0=new Date(2024,10,1),t1=new Date(2028,11,1);
+const pos=s=>{const [y,m,d]=s.split("-").map(Number);return (new Date(y,m-1,d)-t0)/(t1-t0)*100};
+const now=new Date();
+const np=Math.min(100,Math.max(0,(now-t0)/(t1-t0)*100));
+const tr=document.getElementById("track");
+let h=`<div class="window" style="left:${np}%;width:${pos("2027-12-02")-np}%"></div><div class="now" style="left:${np}%"><span>Heute</span></div>`;
+h+=ev.map(e=>{const p=pos(e.d);const a=p<14?" al":p>86?" ar":"";return `<div class="ev${e.lo?" lo":""}${e.key?" key":""}${a}" style="left:${p}%"><i></i><b>${e.t}</b>${e.x}</div>`}).join("");
+tr.insertAdjacentHTML("beforeend",h);
+
+const mods=[
+ ["Betreiber oder Anbieter","Wie Sie Ihre Rolle für jedes System bestimmen und warum eine wesentliche Änderung am System Sie selbst zum Anbieter machen kann."],
+ ["Art. 4 nach dem Digital Omnibus","Was die neu gefasste Pflicht verlangt und wie Sie Maßnahmen so dokumentieren, dass sie einer Prüfung standhalten."],
+ ["Hochrisiko nach Anhang III","Welche Einsatzbereiche erfasst sind, von der Personalauswahl bis zur Kreditwürdigkeit, und was ab dem 2. Dezember 2027 gilt."],
+ ["Betreiberpflichten nach Art. 26","Menschliche Aufsicht, Aufbewahrung der Protokolle sowie die Information der Beschäftigten und der betroffenen Personen."],
+ ["Transparenz nach Art. 50","Welche Hinweise Chatbots, synthetische Inhalte und Deepfakes erfordern, auch bei Systemen, die bereits im Einsatz sind."],
+ ["Die Freigabeentscheidung dokumentieren","Wer das System freigegeben hat, worauf die Freigabe beruhte und wer es heute stoppen kann."]
+];
+document.getElementById("mods").innerHTML=mods.map((m,i)=>`<div class="mod"><span class="lbl">Modul ${i+1}</span><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join("");
+
+const f=document.getElementById("f"),out=document.getElementById("out"),txt=document.getElementById("txt"),mail=document.getElementById("mail");
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!v("name")||!v("firma")){(v("name")?document.getElementById("firma"):document.getElementById("name")).focus();return}
+ const body=`Sehr geehrte Frau Dr. Valea,\n\nhiermit melde ich mich für den Kurs „EU AI Act für Betreiber“ an.\n\nName: ${v("name")}\nUnternehmen: ${v("firma")}\nTeilnahme: ${v("art")}\nPersonen: ${v("anz")||"1"}\nRechnungsadresse: ${v("rech")||"folgt"}\n\nBitte senden Sie mir die Rechnung.\n\nMit freundlichen Grüßen\n${v("name")}`;
+ txt.textContent=body;
+ mail.href="mailto:ioana.valea@proton.me?subject="+encodeURIComponent("Anmeldung: EU AI Act für Betreiber")+"&body="+encodeURIComponent(body);
+ out.style.display="block";
+ out.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("copy").addEventListener("click",async e=>{
+ try{await navigator.clipboard.writeText(txt.textContent);e.target.textContent="Kopiert"}catch(_){e.target.textContent="Bitte Text markieren und kopieren"}
+});
+}
+</script>
+</body>
+</html>
